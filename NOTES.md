@@ -27,11 +27,30 @@
 - strictTranscripts: null (tidak ada di respons) → jalur bundle normal
 - harnessKind: program/v1; gate: entry.txt UTF-8 1-280 karakter
 
-## Check (kit CLI, dari direktori kit)
-- (diisi setelah bundle --dry-run + check)
+## Check (kit CLI, dari direktori kit, 8 Des ~11:00 WIB)
+- 13 passed, 1 failed, 5 skipped, 5 checked at submission
+- thinking_reproduces: 75.2% (79/105 baris; 32 authored lines main.py)
+- thinking_revised: pass (2 pesan write/edit)
+- thinking_turns: 48 (>= 5), thinking_in_window: pass
+- FAIL hanya `thinking_priced`: 0 usage rows — WAJAR untuk subagent;
+  usage row Muse ditulis setelah run builder selesai; FINISHER yang
+  melampirkan via --muse-usage lalu re-bundle + re-check + submit.
+- At-submission (dicek situs saat submit): repo_public, repo_owner
+  (.makefun/owner.json sudah di-commit), repo_created_after_open
+  (repo dibuat setelah opensAt), commit_in_repo (sudah push),
+  duplicate_snapshot.
+- Commit ter-check: 7573d87c5571c36eb5fd020d487227deb388ffb3.
 
 ## Bundle
-- (diisi setelah bundle)
+- Dry-run: OK (2 session, 2 instruction files, 1 parent context session,
+  run record lengkap; prompt handed-off).
+- Bundle nyata: transcripts.tar.gz 9.936.680 byte,
+  sha256 f8a87dd768654ede2ae5d7b4e9ffd6dd5410536571735c77d556b536ce656702
+- Parent trim: parent-session-trimmed-6c7641a4-batch54.jsonl (seq 34027,
+  34.614.264 byte < cap 67 MB); di-refresh dari batch53 (tambah 23 baris,
+  tanpa prompt user baru). Rantai diverifikasi via muse.db nearest-first:
+  builder 57132cd2 -> koordinator 6cdc5d91 -> root 6c7641a4.
+- Catatan kit: check TIDAK menyarankan download ulang kit kali ini.
 
 ## Repo
 - README: 3 badge LIVE make.fun, masing-masing dibungkus link ke halaman bounty.
